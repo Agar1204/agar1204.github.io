@@ -1,8 +1,6 @@
 ---
 import "../styles/global.css";
-const { title } = Astro.props;
-const description =
-  "Rishi Agarwal, MS Computer Science student at UCLA. Software engineering experience and research in LLM web agents and stellarator coil optimization.";
+const { title, description = title } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
