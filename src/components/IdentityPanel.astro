@@ -1,0 +1,41 @@
+---
+import { Image } from "astro:assets";
+import { profile } from "../data/profile";
+import Icon from "./Icon.astro";
+import SectionNav from "./SectionNav.astro";
+---
+
+<header>
+  <div class="identity">
+    {profile.portrait && (
+      <Image
+        class="portrait"
+        src={profile.portrait}
+        width={128}
+        height={128}
+        densities={[1, 2, 3]}
+        quality={88}
+        alt=""
+        priority
+      />
+    )}
+    <h1>{profile.name}</h1>
+    <div class="contacts">
+      {profile.contacts.map(({ label, href, icon }) => {
+        const external = href.startsWith("https:");
+        return (
+          <a
+            href={href}
+            target={external ? "_blank" : undefined}
+            rel={external ? "noopener" : undefined}
+          >
+            <Icon name={icon} />
+            {label}
+            {external && <span class="sr"> (opens in new tab)</span>}
+          </a>
+        );
+      })}
+    </div>
+  </div>
+  <SectionNav />
+</header>

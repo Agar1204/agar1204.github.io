@@ -1,0 +1,22 @@
+---
+import type { Publication } from "../data/types";
+interface Props {
+  paper: Publication;
+}
+const { paper } = Astro.props;
+---
+
+<article id={paper.id}>
+  <h3>
+    <a href={paper.url} target="_blank" rel="noopener">
+      {paper.title}
+      <span class="sr"> (opens in new tab)</span>
+    </a>
+  </h3>
+  <div class="venue">
+    ICML {paper.year} · {paper.venue}
+    <a href={paper.url} target="_blank" rel="noopener">
+      Paper ↗<span class="sr"> {paper.title} (opens in new tab)</span>
+    </a>
+  </div>
+</article>

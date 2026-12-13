@@ -1,0 +1,67 @@
+---
+import { sections } from "../data/sections";
+---
+
+<nav aria-label="Sections">
+  {sections.map(({ id, heading }) => (
+    <a href={"#" + id}>{heading}</a>
+  ))}
+</nav>
+<script>
+  const nav = document.querySelector("nav")!;
+  const tabs = Array.from(nav.querySelectorAll("a"));
+  const sections = tabs.map((a) => document.getElementById(a.hash.slice(1))!);
+  // Several anchors can share the last scroll position on tall screens.
+  let requested = location.hash;
+  let previousY = scrollY;
+
+  function update() {
+    if (scrollY < previousY) requested = "";
+    previousY = scrollY;
+    const bottom =
+      scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    let active = tabs.length - 1;
+    if (bottom) {
+      const target = tabs.findIndex((a) => a.hash === requested);
+      const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+      if (target >= 0 && sections[target].getBoundingClientRect().top >= padding - 2)
+        active = target;
+    } else {
+      active = 0;
+      sections.forEach((section, i) => {
+        if (section.getBoundingClientRect().top <= Math.max(80, innerHeight * 0.24))
+          active = i;
+      });
+    }
+    const tab = tabs[active];
+    if (!tab.hasAttribute("aria-current")) {
+      nav.querySelector("[aria-current]")?.removeAttribute("aria-current");
+      tab.setAttribute("aria-current", "location");
+    }
+    if (nav.scrollWidth > nav.clientWidth) {
+      const delta =
+        tab.getBoundingClientRect().left - nav.getBoundingClientRect().left;
+      if (delta < 0 || delta + tab.offsetWidth > nav.clientWidth)
+        nav.scrollLeft += delta - (nav.clientWidth - tab.offsetWidth) / 2;
+    }
+  }
+  function selectFragment() {
+    requested = location.hash;
+    update();
+  }
+  window.addEventListener("hashchange", selectFragment);
+  // Clicking the current fragment again doesn't fire hashchange.
+  document.addEventListener("click", (event) => {
+    const link = event.target instanceof Element && event.target.closest("a");
+    if (link && link.hash && link.hash === location.hash)
+      requestAnimationFrame(selectFragment);
+  });
+  const observer = new IntersectionObserver(update, {
+    rootMargin: "0px 0px -75% 0px",
+  });
+  sections.forEach((s) => observer.observe(s));
+  new ResizeObserver(update).observe(document.body);
+  window.addEventListener("resize", update);
+  window.addEventListener("scroll", update, { passive: true });
+  update();
+</script>

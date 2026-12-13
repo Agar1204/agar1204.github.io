@@ -1,0 +1,27 @@
+---
+import type { sections } from "../data/sections";
+import { profile } from "../data/profile";
+import EntryList from "./EntryList.astro";
+import PublicationItem from "./PublicationItem.astro";
+type Props = (typeof sections)[number];
+const { id, heading, about, entries, papers } = Astro.props;
+const email = profile.contacts.find((c) => c.icon === "email")!.href;
+---
+
+<section id={id} aria-labelledby={id + "-title"}>
+  <h2 id={id + "-title"}>{heading}</h2>
+  {about?.map((text) => {
+    const [start, end] = text.split("reach out");
+    return (
+      <p>
+        {start}
+        {end !== undefined && <a href={email}>reach out</a>}
+        {end}
+      </p>
+    );
+  })}
+  {entries && <EntryList entries={entries} />}
+  {papers?.map((paper) => (
+    <PublicationItem paper={paper} />
+  ))}
+</section>

@@ -1,0 +1,51 @@
+---
+import type { Entry } from "../data/types";
+import EntryDetails from "./EntryDetails.astro";
+interface Props {
+  entries: Entry[];
+}
+const { entries } = Astro.props;
+---
+
+{entries.map((e) => {
+  const [before, after] = e.workshop
+    ? e.overview!.split(e.workshop)
+    : [e.overview];
+  return (
+    <article>
+      <div class="metadata">
+        <div>
+          <h3>
+            {e.organization}
+            {e.location && (
+              <span class="location">
+                <span class="dot"> · </span>
+                {e.location}
+              </span>
+            )}
+          </h3>
+          <div class="role">
+            {e.role}
+            {e.team && " · " + e.team}
+          </div>
+          <div class="dates">
+            {e.start} – {e.expected && "Expected "}
+            {e.end}
+            {e.incoming && <span class="badge">Incoming</span>}
+          </div>
+        </div>
+        <img width="48" height="48" src={"/marks/" + e.logo} alt="" />
+      </div>
+      {e.overview && (
+        <p>
+          {before}
+          {e.workshop && <a href="#publications">{e.workshop}</a>}
+          {after}
+        </p>
+      )}
+      {e.details?.length ? (
+        <EntryDetails details={e.details} organization={e.organization} />
+      ) : null}
+    </article>
+  );
+})}

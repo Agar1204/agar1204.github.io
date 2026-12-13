@@ -1,0 +1,20 @@
+---
+import Base from "../layouts/Base.astro";
+import IdentityPanel from "../components/IdentityPanel.astro";
+import Section from "../components/Section.astro";
+import { sections } from "../data/sections";
+import { profile } from "../data/profile";
+---
+
+<Base title={profile.name + " | Software Engineering & Research"}>
+  <a class="skip" href="#content">
+    Skip to content
+  </a>
+  <IdentityPanel />
+  <main id="content" tabindex="-1">
+    {sections.map((section) => (
+      <Section {...section} />
+    ))}
+    <footer>Last updated {profile.updated}</footer>
+  </main>
+</Base>

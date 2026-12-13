@@ -1,0 +1,56 @@
+---
+import type { DetailSection } from "../data/types";
+import Icon from "./Icon.astro";
+interface Props {
+  details: DetailSection[];
+  organization: string;
+}
+const { details, organization } = Astro.props;
+---
+
+<details>
+  <summary>
+    <span class="closed">View details</span>
+    <span class="opened">Hide details</span>
+    <span class="sr"> for {organization}</span>
+    <Icon name="chevron" />
+  </summary>
+  {details.map(({ heading, paragraphs, paper }) => (
+    <div class="detail">
+      <h4 tabindex="-1">{heading}</h4>
+      {paragraphs.map((text) => (
+        <p>{text}</p>
+      ))}
+      {paper && (
+        <a href={paper.url} target="_blank" rel="noopener">
+          Read the paper <span aria-hidden="true">↗</span>
+          <span class="sr"> (opens in new tab)</span>
+        </a>
+      )}
+    </div>
+  ))}
+  <button type="button" hidden>
+    Hide details<span class="sr"> for {organization}</span>
+    <Icon name="chevron" />
+  </button>
+</details>
+<script>
+  document
+    .querySelectorAll<HTMLButtonElement>("details button")
+    .forEach((button) => {
+      const details = button.closest("details")!;
+      const summary = details.querySelector("summary")!;
+      const heading = details.closest("article")!.querySelector("h3")!;
+      details.addEventListener("toggle", () => {
+        if (details.open) {
+          details.querySelector("h4")?.focus({ preventScroll: true });
+        }
+      });
+      button.addEventListener("click", () => {
+        details.open = false;
+        summary.focus({ preventScroll: true });
+        if (heading.getBoundingClientRect().top < 72) heading.scrollIntoView();
+      });
+      button.hidden = false;
+    });
+</script>

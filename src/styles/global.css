@@ -1,0 +1,481 @@
+@font-face {
+  font-family: Instrument;
+  src: url("@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2")
+    format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Display;
+  src: url("@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2")
+    format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: Display;
+  src: url("@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2")
+    format("woff2");
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: DM;
+  src: url("@fontsource/dm-mono/files/dm-mono-latin-400-normal.woff2")
+    format("woff2");
+  font-display: swap;
+}
+:root {
+  --oat: #f5f1eb;
+  --ink: #2b2722;
+  --body: #4a4540;
+  --muted: #635d58;
+  --plum: #6a5577;
+  --dark-plum: #4e3f5a;
+  --serif: Display, Georgia, serif;
+  --mono: DM, monospace;
+  --top: 80px;
+  background: var(--oat);
+  color: var(--body);
+  font:
+    1.125rem/1.65 Instrument,
+    system-ui,
+    sans-serif;
+  font-size: 100%;
+  scroll-padding-top: 32px;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: auto;
+  max-width: 1440px;
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 72px;
+  align-items: start;
+  padding: var(--top) 50px 0;
+  font-size: 1.125rem;
+  overflow-wrap: anywhere;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("/grain.png");
+  opacity: 0.15;
+  mix-blend-mode: multiply;
+}
+a,
+button,
+summary {
+  color: var(--plum);
+  cursor: pointer;
+  text-underline-offset: 3px;
+}
+a {
+  text-decoration: none;
+}
+a:hover,
+summary:hover,
+button:hover,
+p a,
+.detail a,
+.error a {
+  text-decoration: underline;
+}
+:focus-visible {
+  outline: 2px solid var(--plum);
+  outline-offset: 3px;
+}
+.sr,
+.skip:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip:focus {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  background: var(--oat);
+  z-index: 3;
+}
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+h1,
+h2,
+h3,
+h4,
+.contacts a {
+  color: var(--ink);
+}
+h1 {
+  font: 4.25rem/0.98 var(--serif);
+  letter-spacing: -0.01em;
+}
+h2 {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font: italic 2.875rem/1.1 var(--serif);
+}
+h2::after {
+  content: "";
+  height: 1px;
+  background: rgb(43 39 34/0.18);
+  flex: 1;
+}
+h3 {
+  font-size: 1.5rem;
+  line-height: 1.25;
+  font-weight: 600;
+}
+h4 {
+  font-weight: 600;
+}
+header {
+  position: sticky;
+  top: var(--top);
+  max-height: calc(100dvh - var(--top));
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-inline: 5px;
+  margin-inline: -5px;
+}
+.portrait {
+  display: block;
+  border: 1px solid rgb(43 39 34/0.18);
+  border-radius: 50%;
+  margin-bottom: 24px;
+}
+header h1 {
+  max-width: 3.5em;
+}
+.contacts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 8px;
+  margin-top: 22px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgb(43 39 34/0.14);
+}
+.contacts a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 50px;
+  font-weight: 500;
+  font-size: 1.3125rem;
+  border-radius: 6px;
+}
+.contacts a:hover {
+  background: rgb(106 85 119/0.09);
+}
+.contacts svg {
+  color: var(--plum);
+  flex: none;
+}
+nav {
+  margin-top: 20px;
+}
+nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  font-size: 1.0625rem;
+  color: var(--muted);
+}
+nav a::before {
+  content: "";
+  width: 14px;
+  height: 2px;
+  background: rgb(99 93 88/0.35);
+}
+nav [aria-current] {
+  color: var(--ink);
+}
+nav [aria-current]::before {
+  width: 32px;
+  background: var(--plum);
+}
+section + section {
+  margin-top: 44px;
+}
+#about p {
+  font-size: 1.1875rem;
+  line-height: 1.7;
+  max-width: 75ch;
+  margin-top: 18px;
+}
+article {
+  padding: 24px 0;
+}
+article + article {
+  border-top: 1px solid rgb(43 39 34/0.12);
+}
+article:last-child {
+  padding-bottom: 0;
+}
+.metadata {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+.metadata img {
+  object-fit: contain;
+  flex: none;
+}
+.location {
+  font-size: 1.1875rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+.role {
+  font-weight: 500;
+  line-height: 1.4;
+  margin: 6px 0;
+}
+.dates,
+.venue,
+footer {
+  font: 0.875rem/1.5 var(--mono);
+  color: var(--muted);
+}
+.badge {
+  display: inline-block;
+  color: var(--dark-plum);
+  background: rgb(106 85 119/0.12);
+  border-radius: 1em;
+  font-size: 0.75rem;
+  padding: 0 10px;
+  margin-left: 10px;
+}
+article p {
+  max-width: 80ch;
+  margin-top: 10px;
+}
+summary,
+button:not([hidden]) {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  width: fit-content;
+  gap: 5px;
+  margin-top: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font:
+    500 1rem/1.5 Instrument,
+    system-ui,
+    sans-serif;
+}
+summary::-webkit-details-marker,
+details[open]:has(> button:not([hidden])) > summary,
+.opened,
+details[open] .closed {
+  display: none;
+}
+details[open] .opened {
+  display: inline;
+}
+/* Without JavaScript, keep the native toggle and place it below the text. */
+@supports selector(details::details-content) {
+  details[open]:has(> button[hidden]) {
+    display: flex;
+    flex-direction: column;
+  }
+  details[open] > summary {
+    order: 1;
+  }
+}
+details svg {
+  width: 14px;
+}
+details[open] svg {
+  transform: rotate(180deg);
+}
+.detail {
+  margin-top: 20px;
+}
+.detail a {
+  display: inline-block;
+  margin-top: 10px;
+}
+#publications h3 {
+  font: 1.9375rem/1.25 var(--serif);
+}
+#publications h3 a {
+  color: inherit;
+}
+.venue {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  color: var(--dark-plum);
+  margin-top: 14px;
+}
+.venue a {
+  color: var(--ink);
+  padding: 6px 14px;
+  border: 1px solid rgb(43 39 34/0.3);
+  border-radius: 2em;
+}
+#education article {
+  padding: 20px 0;
+}
+#education img {
+  align-self: center;
+}
+footer {
+  border-top: 1px solid rgb(43 39 34/0.14);
+  padding: 24px 0 56px;
+}
+.error {
+  grid-column: 1/-1;
+  text-align: center;
+}
+.error h1 {
+  margin-bottom: 24px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  nav a::before {
+    transition: width 0.2s;
+  }
+}
+@media (max-height: 800px) {
+  :root {
+    --top: 32px;
+  }
+}
+@media (max-height: 710px) {
+  header {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+}
+@media (max-width: 1023px) {
+  :root {
+    scroll-padding-top: 72px;
+  }
+  body {
+    display: block;
+    max-width: 840px;
+    padding: 48px 40px 0;
+  }
+  header {
+    display: contents;
+    overflow: visible;
+  }
+  header h1 {
+    max-width: none;
+    text-align: center;
+  }
+  .portrait,
+  .contacts {
+    margin-inline: auto;
+  }
+  .contacts {
+    width: fit-content;
+    max-width: 100%;
+    grid-template-columns: auto auto;
+    column-gap: clamp(24px, 10vw, 60px);
+    border: none;
+    padding-bottom: 0;
+  }
+  footer {
+    text-align: center;
+  }
+  nav {
+    display: flex;
+    justify-content: safe center;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    overflow-x: auto;
+    background: rgb(245 241 235/0.9);
+    backdrop-filter: blur(12px);
+    margin: 20px -5px 28px;
+    padding: 8px 5px;
+    scrollbar-width: none;
+  }
+  nav a {
+    flex: none;
+    min-height: 44px;
+    font-size: 0.9375rem;
+    padding: 0 13px;
+    border-radius: 30px;
+  }
+  nav a::before {
+    display: none;
+  }
+  nav [aria-current] {
+    background: rgb(106 85 119/0.12);
+    color: var(--dark-plum);
+  }
+}
+@media (max-width: 639px) {
+  body {
+    padding: 32px 20px 0;
+    font-size: 1.0625rem;
+  }
+  .portrait {
+    width: 104px;
+    height: 104px;
+    margin-bottom: 18px;
+  }
+  h1 {
+    font-size: 3.25rem;
+  }
+  h2 {
+    font-size: 2.25rem;
+  }
+  h3 {
+    font-size: 1.3125rem;
+  }
+  .contacts {
+    margin-top: 16px;
+  }
+  .contacts a {
+    font-size: 1.125rem;
+  }
+  nav {
+    margin-inline: -20px;
+    padding-inline: 20px;
+  }
+  #about p,
+  .location,
+  .role {
+    font-size: 1.0625rem;
+  }
+  .location {
+    display: block;
+    margin-top: 4px;
+  }
+  .dot {
+    display: none;
+  }
+  .metadata img {
+    width: 36px;
+    height: 36px;
+  }
+  #publications h3 {
+    font-size: 1.6875rem;
+  }
+}
