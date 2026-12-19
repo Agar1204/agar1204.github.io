@@ -29,5 +29,5 @@ export const profile: Profile = {
       href: "https://scholar.google.com/citations?hl=en&user=w1RnSAMAAAAJ",
     },
   ],
-  updated: "Dec 12, 2026",
+  updated: "Dec 18, 2026",
 };

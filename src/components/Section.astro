@@ -7,7 +7,7 @@ const { id, heading, about, entries, papers } = Astro.props;
 ---
 
 <section id={id} aria-labelledby={id + "-title"}>
-  <h2 id={id}>{heading}</h2>
+  <h2 id={id + "-title"}>{heading}</h2>
   {about?.map((text) => <p>{text}</p>)}
   {entries && <EntryList entries={entries} />}
   {papers?.map((paper) => (

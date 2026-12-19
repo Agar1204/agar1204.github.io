@@ -33,6 +33,6 @@ export interface Entry {
   incoming?: boolean;
   logo: string;
   overview?: string;
-  workshop?: string;
+  workshop?: { label: string; url: string };
   details?: DetailSection[];
 }

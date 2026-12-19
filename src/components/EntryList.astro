@@ -9,7 +9,7 @@ const { entries } = Astro.props;
 
 {entries.map((e) => {
   const [before, after] = e.workshop
-    ? e.overview!.split(e.workshop)
+    ? e.overview!.split(e.workshop.label)
     : [e.overview];
   return (
     <article>
@@ -39,7 +39,11 @@ const { entries } = Astro.props;
       {e.overview && (
         <p>
           {before}
-          {e.workshop && <a href="#publications">{e.workshop}</a>}
+          {e.workshop && (
+            <a href={e.workshop.url} target="_blank" rel="noopener">
+              {e.workshop.label}<span class="sr"> (opens in new tab)</span>
+            </a>
+          )}
           {after}
         </p>
       )}

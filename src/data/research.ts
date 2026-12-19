@@ -9,7 +9,10 @@ export const research: Entry[] = [
     logo: "uw.svg",
     overview:
       "I contributed to Parallel WebBench, a benchmark comprising 1,679 verified records for evaluating how LLM agents retrieve and synthesize information across multiple webpages. I also co-authored a paper on web agent failure modes published at an ICML 2026 workshop.",
-    workshop: "ICML 2026 workshop",
+    workshop: {
+      label: "ICML 2026 workshop",
+      url: "https://fagen-workshop.github.io/",
+    },
     details: [
       {
         heading: "Research Motivation",
@@ -20,7 +23,7 @@ export const research: Entry[] = [
       {
         heading: "Benchmark Development",
         paragraphs: [
-          "I manually navigated websites to establish ground-truth answers for evaluation questions, documenting navigation paths, visited URLs, and the number of steps required to retrieve relevant information. My annotations contributed to Parallel WebBench’s collection of 1,679 verified records, including 350 manually curated parallel navigation tasks.",
+          "I manually navigated websites to establish ground-truth answers for evaluation questions, documenting navigation paths, visited URLs, parallelization degree, and the number of steps required to retrieve relevant information. My annotations contributed to Parallel WebBench’s collection of 1,679 verified records, including 350 manually curated parallel navigation tasks.",
         ],
       },
       {
