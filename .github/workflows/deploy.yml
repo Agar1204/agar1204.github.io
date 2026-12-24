@@ -29,7 +29,7 @@ jobs:
             echo "Resolve unfinished portfolio copy before deploying."
             exit 1
           fi
-          for path in $(grep -Eo '/marks/[a-zA-Z0-9._-]+' dist/index.html) /preview.png /favicon.svg; do
+          for path in $(grep -Eo '/marks/[a-zA-Z0-9._-]+' dist/index.html) /portfolio_thumbnail.png /favicon.svg; do
             test -s "dist$path"
           done
       - uses: actions/upload-pages-artifact@v5
