@@ -2,6 +2,7 @@
 import "../styles/global.css";
 const { title, description = title, previewTitle = title } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const previewImage = new URL("/portfolio_thumbnail.png", Astro.site);
 ---
 
 <!doctype html>
@@ -17,12 +18,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:title" content={previewTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL("/preview.png", Astro.site)} />
+    <meta property="og:image" content={previewImage} />
     <meta
       property="og:image:alt"
       content="Rishi Agarwal · Computer Science at UCLA"
     />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={previewImage} />
   </head>
   <body>
     <slot />
