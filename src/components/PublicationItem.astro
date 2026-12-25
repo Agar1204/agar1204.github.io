@@ -14,7 +14,15 @@ const { paper } = Astro.props;
     </a>
   </h3>
   <div class="venue">
-    ICML {paper.year} · {paper.venue}
+    <span>
+      <a href={paper.conferenceUrl} target="_blank" rel="noopener">
+        {paper.conference} {paper.year}<span class="sr"> (opens in new tab)</span>
+      </a>
+      &nbsp;·&nbsp;
+      <a href={paper.venueUrl} target="_blank" rel="noopener">
+        {paper.venue}<span class="sr"> (opens in new tab)</span>
+      </a>
+    </span>
     <a href={paper.url} target="_blank" rel="noopener">
       Paper ↗<span class="sr">(opens in new tab)</span>
     </a>

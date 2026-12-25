@@ -24,10 +24,7 @@ const { entries } = Astro.props;
               </span>
             )}
           </h3>
-          <div class="role">
-            {e.role}
-            {e.team && " · " + e.team}
-          </div>
+          <div class="role">{e.role}</div>
           <div class="dates">
             {e.start} – {e.expected && "Expected "}
             {e.end}

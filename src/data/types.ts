@@ -13,7 +13,10 @@ export interface Profile {
 export interface Publication {
   id: string;
   title: string;
+  conference: string;
+  conferenceUrl: string;
   venue: string;
+  venueUrl: string;
   year: number;
   url: string;
 }
@@ -26,7 +29,6 @@ export interface Entry {
   organization: string;
   location?: string;
   role: string;
-  team?: string;
   start: string;
   end: string;
   expected?: boolean;

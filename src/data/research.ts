@@ -11,7 +11,7 @@ export const research: Entry[] = [
       "I contributed to Parallel WebBench, a benchmark comprising 1,679 verified records for evaluating how LLM agents retrieve and synthesize information across multiple webpages. I also co-authored a paper on web agent failure modes published at an ICML 2026 workshop.",
     workshop: {
       label: "ICML 2026 workshop",
-      url: "https://fagen-workshop.github.io/",
+      url: webAgents.venueUrl,
     },
     details: [
       {

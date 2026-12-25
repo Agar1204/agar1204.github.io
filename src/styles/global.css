@@ -242,14 +242,17 @@ footer {
   font: 0.875rem/1.5 var(--mono);
   color: var(--muted);
 }
+.dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
 .badge {
-  display: inline-block;
   color: var(--dark-plum);
   background: rgb(106 85 119/0.12);
   border-radius: 1em;
-  font-size: 0.75rem;
-  padding: 0 10px;
-  margin-left: 10px;
+  font: 500 0.8125rem/1.6 Instrument, sans-serif;
+  padding: 0 9px;
 }
 article p {
   max-width: 80ch;
@@ -317,7 +320,7 @@ details[open] svg {
   color: var(--dark-plum);
   margin-top: 14px;
 }
-.venue a {
+.venue > a {
   color: var(--ink);
   padding: 6px 14px;
   border: 1px solid rgb(43 39 34/0.3);
@@ -331,7 +334,7 @@ details[open] svg {
 }
 footer {
   border-top: 1px solid rgb(43 39 34/0.14);
-  padding: 24px 0 56px;
+  padding: 20px 0;
 }
 .error {
   grid-column: 1/-1;

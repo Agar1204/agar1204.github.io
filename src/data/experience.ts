@@ -7,7 +7,6 @@ export const experience: Entry[] = [
     end: "May 2027",
     logo: "bmw.png",
     location: "Mountain View, CA",
-    team: "Intelligent Car Team",
     incoming: true,
   },
   {
